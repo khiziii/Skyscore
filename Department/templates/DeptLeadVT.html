@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sky Score | Team Performance Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5fa;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #5e2ca5;
+            color: white;
+            position: fixed;
+            height: 100%;
+            padding-top: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #4a208f;
+        }
+
+        .main-content {
+            margin-left: 220px;
+            padding: 30px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #5e2ca5;
+        }
+
+        .stat-group {
+            margin-top: 20px;
+        }
+
+        .stat-group strong {
+            color: #333;
+        }
+
+        .footer-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .footer-buttons a {
+            text-decoration: none;
+        }
+
+        .footer-buttons button {
+            background-color: #6f42c1;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .footer-buttons button:hover {
+            background-color: #5a34a1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <h2 style="text-align: center;">Sky Score</h2>
+        <a href="{% url 'dept_lead_dashboard' %}">Dashboard</a>
+        <a href="{% url 'health_check_placeholder' %}">Health Check</a>
+        <a href="{% url 'dept_reports' %}">Reports</a>
+        <a href="{% url 'department_settings' %}">Settings</a>
+        <a href="#">Help</a>
+        <a href="{% url 'logout' %}">Logout</a>
+
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="card">
+            <h2>Team Summary</h2>
+            <p><strong>Team Name:</strong> {{ current_team.teamname }}</p>
+            <p><strong>Team Leader:</strong> [Coming Soon]</p>
+            <p><strong>Number of Engineers:</strong> [Coming Soon]</p>
+            <p><strong>Department:</strong> {{ current_team.departmentid.departmentname }}</p>
+            <p><strong>Last Health Check:</strong> [Coming Soon]</p>
+            <p><strong>Status:</strong> [Coming Soon]</p>
+        </div>
+
+        <div class="card stat-group">
+            <h2>Health Summary</h2>
+            <p><strong>Average Health Score:</strong> [Coming Soon]</p>
+            <p>Mission: | Fun: | Speed: | Value:</p>
+            <p><strong>Top Performing Area:</strong> [Coming Soon]</p>
+            <p><strong>Struggling Area:</strong> [Coming Soon]</p>
+        </div>
+
+        <!-- Back Button -->
+        <div class="footer-buttons">
+            <a href="{% url 'dept_lead_dashboard' %}">
+                <button>← Back to Department Overview</button>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

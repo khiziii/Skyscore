@@ -1,0 +1,295 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Leader Settings | Sky Score</title>
+
+    <link
+      rel="stylesheet"
+      href="{% static 'css/navbar.css' %}"
+    />
+
+    <style>
+      :root {
+        --primary-blue: #4a148c;
+        --dark-blue: #12005e;
+        --accent-blue: #7c43bd;
+        --light-gray: #f4f4f4;
+        --white: #ffffff;
+        --status-allowed: #4caf50;
+        --status-notallowed: #b90c0c;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: var(--light-gray);
+        display: flex;
+      }
+
+      .side-nav {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: 250px;
+        background: linear-gradient(to bottom, var(--primary-blue), var(--dark-blue));
+        color: white;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        overflow-y: auto;
+      }
+
+      .side-nav-header {
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .user-profile {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .main-content {
+        margin-left: 250px;
+        padding: 20px;
+        width: calc(100% - 250px);
+      }
+
+      .settings-container {
+        background-color: var(--white);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .update-info-section,
+      .settings-section {
+        margin-bottom: 30px;
+      }
+
+      .update-info-section h3,
+      .settings-section h3 {
+        color: var(--primary-blue);
+        margin-bottom: 15px;
+      }
+
+      label {
+        font-size: 16px;
+        color: #333;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+      }
+
+      .btn-primary {
+        background-color: var(--primary-blue);
+        color: white;
+      }
+
+      .button-group {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+      }
+
+      .side-nav-menu {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+      }
+
+      .side-nav-link {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        text-decoration: none;
+        color: white;
+        font-size: 18px;
+        border-radius: 5px;
+        transition: background 0.3s;
+      }
+
+      .side-nav-link:hover,
+      .side-nav-link.active {
+        background-color: var(--accent-blue);
+      }
+
+      .side-nav-link i {
+        margin-right: 10px;
+      }
+
+      .status-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 8px;
+      }
+
+      .status-active {
+        background-color: var(--status-allowed);
+      }
+
+      .status-moderate {
+        background-color: var(--status-notallowed);
+      }
+
+      .team-status {
+        padding: 10px 0;
+        font-size: 16px;
+        color: #333;
+      }
+
+      .settings-card {
+        background-color: var(--light-gray);
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 10px;
+      }
+
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 20px;
+      }
+
+      .toggle-switch input {
+        display: none;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 20px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 2px;
+        bottom: 2px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+
+      .toggle-switch input:checked + .slider {
+        background-color: var(--primary-blue);
+      }
+
+      .toggle-switch input:checked + .slider:before {
+        transform: translateX(20px);
+      }
+      
+      .ambersec{
+        font-size: 15px;
+        background: #fff3cd;
+        border-left: 5px solid #ffecb5;
+        padding: 12px;
+        margin-bottom: 25px;
+        border-radius: 6px;
+        color: #856404;
+        
+      }
+    </style>
+  </head>
+  <body>
+
+    {%include "navbar.html" %}
+    
+
+    <div class="main-content">
+      <div class="settings-container">
+        <h2>Team Leader Settings</h2>
+
+
+        <div class="settings-section">
+            <h3>Permissions</h3>
+            <div class="team-status"><span class="status-indicator status-active"></span>View Team-level progress and reports</div>
+            <div class="team-status"><span class="status-indicator status-active"></span>View team status</div>
+            <div class="team-status"><span class="status-indicator status-active"></span>Update personal profile information</div>
+            <div class="team-status"><span class="status-indicator status-moderate"></span>View departmental-level progress and reports</div>
+            <div class="team-status"><span class="status-indicator status-moderate"></span>Add or remove teams</div>
+            <div class="team-status"><span class="status-indicator status-moderate"></span>Directly modify health score data</div>
+        </div>
+        
+        <div class = "ambersec">
+          <p>For urgent help, please contact the admin directly. For all other personal or Team-level configuration options, use the settings provided below.
+          </p>
+          
+        </div>
+
+        <button class = "btn btn-primary"> Contact Admin </button>
+
+        <div class="settings-section">
+          <h3>Notification Settings</h3>
+          <div class="settings-card">
+            <div class="card-header">
+              <span>Health Score Alerts</span>
+              <label class="toggle-switch"><input type="checkbox" checked /><span class="slider"></span></label>
+            </div>
+            <p>Get alerts when team scores drop below thresholds.</p>
+          </div>
+
+          <div class="settings-card">
+            <div class="card-header">
+              <span>Regular Voting Notification</span>
+              <label class="toggle-switch"><input type="checkbox" checked /><span class="slider"></span></label>
+            </div>
+            <p>Receive summary reports via email.</p>
+          </div>
+          <div class="settings-card">
+            <div class="card-header">
+              <span>Dashboard Notifications</span>
+              <label class="toggle-switch"><input type="checkbox" /><span class="slider"></span></label>
+            </div>
+            <p>Enable browser alerts for key changes.</p>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn btn-secondary">OVERVIEW</button>
+          <button class="btn btn-primary">Our Guide</button>
+          <button class="btn btn-primary">Continue to Health Check</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

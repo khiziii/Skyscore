@@ -1,0 +1,147 @@
+{% load static %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Team Leader Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}" />
+    <style>
+        :root {
+            --primary-color: #4a148c;
+            --primary-light: #7c43bd;
+            --primary-dark: #12005e;
+            --accent-color: #4a148c;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --background-light: #f8f9fa;
+            --card-bg: #ffffff;
+            --primary-blue: #4a3b99;
+            --dark-blue: #362b73;
+            --accent-blue: #6a42c1;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-light);
+            height: 100%;
+        }
+
+        .navbar-placeholder {
+            height: 60px;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            padding-left: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-left: 250px ;
+        }
+
+        .container {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .team-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .team-card h2 {
+            margin-top: 0;
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+        }
+
+        .team-card p {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .dashboard-button {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 15px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+            min-width: 200px;
+        }
+
+        .dashboard-button:hover {
+            background-color: var(--primary-light);
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-button {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .team-card h2 {
+                font-size: 1.5rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Placeholder -->
+    {%include "navbar.html" %}
+
+
+    <div class="navbar-placeholder">
+        Team Leader Dashboard
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="page-title">Welcome, Team Leader</div>
+
+        <!-- Team Card -->
+        <div class="team-card">
+            <h2>{{ team.name }}</h2>
+            <p>{{ team.description }}</p>
+            <!-- This is where Django will inject the team info -->
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+            <a href="{% url 'teamleaddash' %}" class="dashboard-button">View Team Health Cards</a>
+            <a href="{% url 'teamleadprog' %}" class="dashboard-button">View Team Progress</a>
+            <a href="#" class="dashboard-button">Take Part in Sessions</a>
+        </div>
+    </div>
+</body>
+</html>

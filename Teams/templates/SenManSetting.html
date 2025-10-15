@@ -1,0 +1,451 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Senior Manager Settings | Sky Score</title>
+
+    <link 
+    rel="stylesheet" href="{% static 'css/navbar.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+
+
+    <style>
+      :root {
+        --primary-color: #4a3b99;
+        --primary-light: #7c43bd;
+        --primary-dark: #362b73;
+        
+        
+       
+        --light-gray: #f4f4f4;
+        --white: #ffffff;
+        --status-allowed: #4caf50;
+        --status-notallowed: #b90c0c;
+        --primary-blue: #4a3b99;;
+        --dark-blue: #362b73;
+        --accent-blue: #7c43bd;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: var(--light-gray);
+        display: flex;
+      }
+
+      
+
+      .user-profile {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .main-content {
+        margin-left: 250px;
+        padding: 20px;
+        width: calc(100% - 250px);
+      }
+
+      .settings-container {
+        background-color: var(--white);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .update-info-section,
+      .settings-section {
+        margin-bottom: 30px;
+      }
+
+      .update-info-section h3,
+      .settings-section h3 {
+        color: var(--primary-blue);
+        margin-bottom: 15px;
+      }
+
+      label {
+        font-size: 16px;
+        color: #333;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+      }
+
+      .btn-primary {
+        background-color: var(--primary-blue);
+        color: white;
+      }
+
+      .button-group {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+      }
+
+      .side-nav-menu {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+      }
+
+      .side-nav-link {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        text-decoration: none;
+        color: white;
+        font-size: 18px;
+        border-radius: 5px;
+        transition: background 0.3s;
+      }
+
+      .side-nav-link:hover,
+      .side-nav-link.active {
+        background-color: var(--accent-blue);
+      }
+
+      .side-nav-link i {
+        margin-right: 10px;
+      }
+
+      .status-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 8px;
+      }
+
+      .status-active {
+        background-color: var(--status-allowed);
+      }
+
+      .status-moderate {
+        background-color: var(--status-notallowed);
+      }
+
+      .team-status {
+        padding: 10px 0;
+        font-size: 16px;
+        color: #333;
+      }
+
+      .settings-card {
+        background-color: var(--light-gray);
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 10px;
+      }
+
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 20px;
+      }
+
+      .toggle-switch input {
+        display: none;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 20px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 2px;
+        bottom: 2px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+
+      .toggle-switch input:checked + .slider {
+        background-color: var(--primary-blue);
+      }
+
+      .toggle-switch input:checked + .slider:before {
+        transform: translateX(20px);
+      }
+      
+      .ambersec{
+        font-size: 15px;
+        background: #fff3cd;
+        border-left: 5px solid #ffecb5;
+        padding: 12px;
+        margin-bottom: 25px;
+        border-radius: 6px;
+        color: #856404;
+        
+      }
+      .side-nav {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: 250px;
+        background: linear-gradient(to bottom, var(--primary-blue), var(--dark-blue));
+        color: white;
+        overflow-y: auto;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+      }
+
+      .side-nav-header {
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .side-nav-logo {
+        font-size: 22px;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+      }
+
+      .user-profile {
+        padding: 20px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .user-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background-color: var(--accent-blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      .user-name,
+      .user-role {
+        margin: 0;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .side-nav-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .side-nav-link {
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        color: white;
+        text-decoration: none;
+        transition: background 0.3s;
+      }
+
+      .side-nav-link:hover,
+      .side-nav-link.active {
+        background-color: var(--accent-blue);
+      }
+
+      .side-nav-link i {
+        margin-right: 10px;
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <nav class="side-nav">
+      <!-- Header with logo and toggle button -->
+      <div class="side-nav-header">
+        <!-- Django URL template tag for dynamic routing -->
+        <a href="{% url 'SenManagerDash' %}" class="side-nav-logo"
+          >Sky Score</a
+        >
+        <!-- Toggle button for collapsing sidebar -->
+        <button class="side-nav-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+  
+      <!-- User Profile Section with Django Template Logic -->
+      <div class="user-profile">
+        <!-- Avatar with user's initial (or 'U' for guest) -->
+        <div class="user-avatar">
+          {% if user %} {{ user.username|slice:":1"|upper }}
+          <!-- First letter of username -->
+          {% else %} U
+          <!-- Default for guest users -->
+          {% endif %}
+        </div>
+  
+        <!-- User's full name (or 'Guest User') -->
+        <div class="user-name">
+          {% if user %} {{ user.first_name }} {{ user.last_name }}
+          <!-- Combined name -->
+          {% else %} Guest User {% endif %}
+        </div>
+  
+        <!-- User role from Django model -->
+        <div class="user-role">
+          {% if user %} {{ user.userType }}
+          <!-- Custom user type field -->
+          {% else %} Guest User {% endif %}
+        </div>
+      </div>
+  
+      <!-- Navigation Menu -->
+      <ul class="side-nav-menu">
+        <!-- Dashboard Link -->
+        <li class="side-nav-item">
+            <a href="{% url 'SenManagerDash' %}" 
+               class="side-nav-link {% if active_page == 'dashboard' %}active{% endif %}">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+    
+        <!-- Health Check Link -->
+        <li class="side-nav-item">
+            <a href="{% url 'department_summary' %}" 
+               class="side-nav-link {% if active_page == 'health_cards' or  active_page == 'voting' %}active{% endif %}">
+                <i class="fas fa-star"></i>
+                <span>Summary</span>
+            </a>
+        </li>
+    
+        <!-- Reports Link -->
+        <li class="side-nav-item">
+            <a href="{%url 'SenManagerprog'%}" 
+               class="side-nav-link {% if active_page == 'reports' %}active{% endif %}">
+                <i class="fas fa-chart-line"></i>
+                <span>Reports</span>
+            </a>
+        </li>
+    
+        <!-- Profile Link -->
+        <li class="side-nav-item">
+            <a href="{% url 'senman_profile' %}" 
+               class="side-nav-link {% if active_page == 'profile' %}active{% endif %}">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </li>
+        <!-- Settings Link -->
+        <li class="side-nav-item">
+          <a href="{% url 'settings_sm' %}" class="side-nav-link{% if active_page == 'settings' %}active{% endif %}">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+    
+        <!-- Logout Link -->
+        <li class="side-nav-item">
+            <a href="{% url 'logout' %}" class="side-nav-link">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </li>
+    </ul>
+  </nav>
+
+    
+
+    <div class="main-content">
+      <div class="settings-container">
+        <h2>Senior Manager Settings</h2>
+
+
+        <div class="settings-section">
+            <h3>Permissions</h3>
+            <div class="team-status"><span class="status-indicator status-active"></span>View department-level progress and reports</div>
+            <div class="team-status"><span class="status-indicator status-active"></span>View team statuses within departments</div>
+            <div class="team-status"><span class="status-indicator status-active"></span>Update personal profile information</div>
+            <div class="team-status"><span class="status-indicator status-moderate"></span>Add or remove teams</div>
+            <div class="team-status"><span class="status-indicator status-moderate"></span>Directly modify health score data</div>
+        </div>
+        
+        <div class = "ambersec">
+          <p>For urgent help, please contact the admin directly. For all other personal or departmental configuration options, use the settings provided below.
+          </p>
+          
+        </div>
+
+        <button class = "btn btn-primary"> Contact Admin </button>
+
+        <div class="settings-section">
+          <h3>Notification Settings</h3>
+          <div class="settings-card">
+            <div class="card-header">
+              <span>Health Score Alerts</span>
+              <label class="toggle-switch"><input type="checkbox" checked /><span class="slider"></span></label>
+            </div>
+            <p>Get alerts when team scores drop below thresholds.</p>
+          </div>
+          <div class="settings-card">
+            <div class="card-header">
+              <span>Weekly Report Email</span>
+              <label class="toggle-switch"><input type="checkbox" checked /><span class="slider"></span></label>
+            </div>
+            <p>Receive summary reports via email.</p>
+          </div>
+          <div class="settings-card">
+            <div class="card-header">
+              <span>Dashboard Notifications</span>
+              <label class="toggle-switch"><input type="checkbox" /><span class="slider"></span></label>
+            </div>
+            <p>Enable browser alerts for key changes.</p>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn btn-secondary">OVERVIEW</button>
+          <button class="btn btn-primary">Our Guide</button>
+          
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
